@@ -263,37 +263,37 @@
         'use strict';
 
         // Une surprise par jour (index 0 = 1er décembre).
-        // genre : mot, defi, savoir, devinette, langue, image, mystere
+        // genre : mot, savoir, devinette, langue, image, mystere
         var SURPRISES = [
             { e: '💌', g: 'mot', t: 'Bienvenue dans ton calendrier de l’Avent ! 24 jours, 24 surprises… mais ma plus belle surprise, c’est toi, depuis le premier jour.' },
-            { e: '🤗', g: 'defi', t: 'Fais un câlin surprise à quelqu’un de la maison avant le dîner.' },
+            { e: '💍', g: 'devinette', t: 'Il est à toi, mais ce sont les autres qui s’en servent le plus. Qu’est-ce que c’est ?', r: 'Ton prénom ! Et c’est celui que je préfère prononcer.' },
             { e: '✉️', g: 'savoir', t: 'Le Père Noël a une vraie adresse au Canada. Son code postal : H0H 0H0. Et il répond aux lettres !' },
-            { e: '💬', g: 'defi', t: 'Défi à deux : ce soir, sans écran, on se raconte notre premier rendez-vous. Chacun sa version… et on compare !' },
+            { e: '💬', g: 'mot', t: 'Je me souviens de notre premier rendez-vous comme si c’était hier… et je te choisirais encore, chaque jour.' },
             { e: '🕰️', g: 'mystere', p: ['londres'], t: 'Quelle est cette célèbre horloge, photographiée de nuit et vue d’en haut ?', r: 'Big Ben, à Londres ! Son vrai nom : Elizabeth Tower. En anglais, « horloge » se dit « clock ».' },
             { e: '🍬', g: 'savoir', t: 'Aujourd’hui, c’est la Saint-Nicolas ! Dans l’Est de la France, il apporte des friandises aux enfants sages.' },
             { e: '🍕', g: 'langue', p: ['italia', 'essere'], t: '« Io sono, tu sei, lui è… » : le verbe être en italien, révisé sur la vitre ! Et « ti voglio bene », ça veut dire « je t’aime fort ».' },
             { e: '🌘', g: 'devinette', p: ['eclipse'], t: 'Le 12 août 2026, au coucher du soleil, quelqu’un a croqué le Soleil. Qui ?', r: 'La Lune ! Elle est passée devant le Soleil : c’était une éclipse.' },
             { e: '🔥', g: 'mot', p: ['selfie-automne', 'selfie-musee', 'randonnee'], t: 'Sur toutes nos photos, c’est ton sourire qu’on voit en premier. C’est lui qui réchauffe la maison, bien mieux qu’un feu de cheminée.' },
-            { e: '✏️', g: 'defi', t: 'Dessine une carte de Noël pour quelqu’un qui habite loin… et envoie-la pour de vrai.' },
+            { e: '🌿', g: 'savoir', t: 'En France, la tradition veut qu’on s’embrasse sous le gui au Nouvel An : il porte bonheur toute l’année. J’en ai déjà acheté.' },
             { e: '🏎️', g: 'mystere', p: ['monaco'], t: 'Des tribunes, des bateaux et une route au bord du port… Où sommes-nous ?', r: 'À Monaco ! Chaque année, les Formule 1 font la course dans les rues de la ville.' },
             { e: '🍮', g: 'savoir', t: 'En Provence, on sert 13 desserts à Noël, pour Jésus et ses 12 apôtres. Tu sais en citer combien ?' },
             { e: '☀️', g: 'langue', t: '« You are my sunshine » : en anglais, ça veut dire « tu es mon rayon de soleil ». Même sous la pluie de décembre.' },
             { e: '🧺', g: 'mot', p: ['pique-nique', 'patisseries'], t: 'Un pique-nique sous les arbres, des brioches tout juste sorties du four : avec toi, le bonheur tient dans les petites choses.' },
             { e: '👣', g: 'devinette', t: 'Plus on en fait, plus on en laisse derrière soi. Que sont-ils ?', r: 'Les pas ! Et j’aime tous ceux qu’on fait ensemble.' },
             { e: '🏉', g: 'mot', t: 'Même un essai du RCT à la dernière seconde ne me fait pas battre le cœur aussi fort que toi.' },
-            { e: '🧹', g: 'defi', p: ['garage'], t: 'Défi XXL des vacances : ranger le garage… tous ensemble ! Qui retrouve la bouée rose gagne un chocolat.' },
+            { e: '🧹', g: 'mot', p: ['garage'], t: 'Avec toi, même ranger le garage devient une aventure. Promis, on s’y met… après les fêtes !' },
             { e: '🏄🎅🌊', g: 'image', t: 'À Sydney, c’est l’été en décembre : le Père Noël troque son traîneau contre une planche de surf.' },
             { e: '😴', g: 'mot', p: ['terrasse', 'port'], t: 'Une sieste à l’ombre, un port au soleil : mes plus beaux moments de l’été, c’est quand je suis à côté de toi.' },
             { e: '❄️', g: 'devinette', t: 'Je suis blanc, je tombe sans jamais me faire mal et je fonds au soleil. Qui suis-je ?', r: 'Un flocon de neige !' },
             { e: '🌙', g: 'savoir', p: ['platane', 'tortues'], t: 'Aujourd’hui, c’est le jour le plus court de l’année. Le platane et les tortues attendent patiemment le printemps : dès demain, les journées rallongent !' },
             { e: '🕯️', g: 'mot', t: 'Plus que deux dodos avant Noël… mais avec toi, c’est un peu Noël tous les jours.' },
-            { e: '🍽️', g: 'defi', p: ['danse', 'gala', 'equipe'], t: 'Ce soir à table, chacun raconte son plus beau souvenir de l’année. Petit indice en photos…' },
+            { e: '✨', g: 'mot', p: ['danse', 'gala', 'equipe'], t: 'Les paillettes, les sourires, les bras levés : nos plus beaux souvenirs de l’année, c’est toi qui les rends possibles.' },
             { e: '🎁✨', g: 'mot', p: ['platane', 'danse', 'monaco', 'garage', 'selfie-musee', 'terrasse', 'gala', 'pique-nique', 'salle-reunion', 'randonnee',
                 'equipe', 'eclipse', 'port', 'tortues', 'fenetre', 'essere', 'patisseries', 'selfie-automne', 'londres', 'italia'],
               t: 'Joyeux Noël, mon amour. Une année en 20 photos, et toi dans tous nos plus beaux moments. Buon Natale · Merry Christmas !' }
         ];
         var GENRES = {
-            mot: 'Un mot doux', defi: 'Le défi du jour', savoir: 'Le savais-tu ?',
+            mot: 'Un mot doux', savoir: 'Le savais-tu ?',
             devinette: 'Devinette', langue: 'Le mot du voyageur', image: 'Carte postale',
             mystere: 'Photo mystère'
         };
