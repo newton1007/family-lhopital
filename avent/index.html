@@ -155,10 +155,15 @@
         .photos.duo a:first-child { left: 2%; top: 0; transform: rotate(-6deg); }
         .photos.duo a:last-child { right: 2%; bottom: 0; transform: rotate(5deg); }
         .photos.duo img { width: 100%; height: 100%; }
-        /* 10 photos sur 3 rangées pleines de 4 colonnes : la 1re et la 6e en largeur double */
-        .photos.mosaique { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(62px, 19vw, 84px); gap: 6px; }
+        .photos.trio { height: 60%; }
+        .photos.trio a { position: absolute; width: 50%; height: 72%; }
+        .photos.trio a:nth-child(1) { left: 0; top: 0; transform: rotate(-7deg); }
+        .photos.trio a:nth-child(2) { left: 25%; top: 14%; transform: rotate(3deg); z-index: 1; }
+        .photos.trio a:nth-child(3) { right: 0; bottom: 0; transform: rotate(8deg); z-index: 2; }
+        .photos.trio img { width: 100%; height: 100%; }
+        /* Mosaïque de l'année : 20 photos sur 4 rangées de 5 */
+        .photos.mosaique { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: clamp(50px, 14vw, 64px); gap: 5px; }
         .photos.mosaique a { display: block; height: 100%; }
-        .photos.mosaique a:nth-child(1), .photos.mosaique a:nth-child(6) { grid-column: span 2; }
         .photos.mosaique img { width: 100%; height: 100%; border-width: 3px; border-bottom-width: 3px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
         .photos.mosaique a:nth-child(odd) img { transform: rotate(-3deg); }
         .photos.mosaique a:nth-child(even) img { transform: rotate(3deg); }
@@ -270,24 +275,26 @@
             { e: '🐱', g: 'blague', t: 'Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ?', r: 'Un chat-peint de Noël !' },
             { e: '🕰️', g: 'mystere', p: ['londres'], t: 'Quelle est cette célèbre horloge, photographiée de nuit et vue d’en haut ?', r: 'Big Ben, à Londres ! Son vrai nom : Elizabeth Tower. En anglais, « horloge » se dit « clock ».' },
             { e: '🍬', g: 'savoir', t: 'Aujourd’hui, c’est la Saint-Nicolas ! Dans l’Est de la France, il apporte des friandises aux enfants sages.' },
-            { e: '🍕', g: 'langue', t: '« Ti voglio bene » : en italien, ça veut dire « je t’aime fort ». À dire à toute la famille aujourd’hui !' },
-            { e: '🌲', g: 'devinette', t: 'J’ai des aiguilles, mais je ne couds jamais. Qui suis-je ?', r: 'Le sapin !' },
-            { e: '🔥', g: 'mot', p: ['selfie-automne', 'selfie-musee'], t: 'Vos sourires réchauffent la maison mieux qu’un feu de cheminée.' },
+            { e: '🍕', g: 'langue', p: ['italia', 'essere'], t: '« Io sono, tu sei, lui è… » : le verbe être en italien, révisé sur la vitre ! Et « ti voglio bene », ça veut dire « je t’aime fort ».' },
+            { e: '🌘', g: 'devinette', p: ['eclipse'], t: 'Le 12 août 2026, au coucher du soleil, quelqu’un a croqué le Soleil. Qui ?', r: 'La Lune ! Elle est passée devant le Soleil : c’était une éclipse.' },
+            { e: '🔥', g: 'mot', p: ['selfie-automne', 'selfie-musee', 'randonnee'], t: 'Vos sourires réchauffent la maison mieux qu’un feu de cheminée.' },
             { e: '✏️', g: 'defi', t: 'Dessine une carte de Noël pour quelqu’un qui habite loin… et envoie-la pour de vrai.' },
             { e: '🏎️', g: 'mystere', p: ['monaco'], t: 'Des tribunes, des bateaux et une route au bord du port… Où sommes-nous ?', r: 'À Monaco ! Chaque année, les Formule 1 font la course dans les rues de la ville.' },
             { e: '🍮', g: 'savoir', t: 'En Provence, on sert 13 desserts à Noël, pour Jésus et ses 12 apôtres. Tu sais en citer combien ?' },
             { e: '⛄', g: 'blague', t: 'Que dit un bonhomme de neige à un autre bonhomme de neige ?', r: '« Tu ne trouves pas que ça sent la carotte ? »' },
-            { e: '🧺', g: 'bon', p: ['pique-nique'], t: 'AIR LHOPITAL · Bon pour un pique-nique comme celui-ci, dès les premiers beaux jours. Tulipes comprises.' },
+            { e: '🧺', g: 'bon', p: ['pique-nique', 'patisseries'], t: 'AIR LHOPITAL · Bon pour un pique-nique comme celui-ci, dès les premiers beaux jours. Tulipes et brioches maison comprises.' },
             { e: '🎬', g: 'bon', t: 'AIR LHOPITAL · Bon pour une soirée film de Noël, avec chocolat chaud. Valable quand tu veux.' },
             { e: '🏉', g: 'mot', t: 'Même un essai du RCT dans les dernières secondes ne nous rend pas aussi fiers que toi.' },
             { e: '🧹', g: 'defi', p: ['garage'], t: 'Défi XXL des vacances : ranger le garage… tous ensemble ! Qui retrouve la bouée rose gagne un chocolat.' },
             { e: '🏄🎅🌊', g: 'image', t: 'À Sydney, c’est l’été en décembre : le Père Noël troque son traîneau contre une planche de surf.' },
-            { e: '😴', g: 'bon', p: ['terrasse'], t: 'AIR LHOPITAL · Bon pour une grasse matinée… ou une sieste au soleil sur la terrasse.' },
+            { e: '😴', g: 'bon', p: ['terrasse', 'port'], t: 'AIR LHOPITAL · Bon pour une grasse matinée… ou une journée farniente au bord de l’eau.' },
             { e: '❄️', g: 'devinette', t: 'Je suis blanc, je tombe sans jamais me faire mal et je fonds au soleil. Qui suis-je ?', r: 'Un flocon de neige !' },
-            { e: '🌙', g: 'savoir', p: ['platane'], t: 'Aujourd’hui, c’est le jour le plus court de l’année. Le platane, lui, attend patiemment le printemps : dès demain, les journées rallongent !' },
+            { e: '🌙', g: 'savoir', p: ['platane', 'tortues'], t: 'Aujourd’hui, c’est le jour le plus court de l’année. Le platane et les tortues attendent patiemment le printemps : dès demain, les journées rallongent !' },
             { e: '🦌', g: 'blague', t: 'Que fait le Père Noël quand il est très en retard ?', r: 'Il prend ses rennes à son cou !' },
-            { e: '🍽️', g: 'defi', p: ['danse', 'gala'], t: 'Ce soir à table, chacun raconte son plus beau souvenir de l’année. Petit indice en photos…' },
-            { e: '🎁✨', g: 'mot', p: ['selfie-automne', 'londres', 'danse', 'monaco', 'pique-nique', 'selfie-musee', 'platane', 'gala', 'terrasse', 'garage'], t: 'Joyeux Noël ! Le plus beau des cadeaux, c’est d’être tous ensemble. Buon Natale · Merry Christmas !' }
+            { e: '🍽️', g: 'defi', p: ['danse', 'gala', 'equipe'], t: 'Ce soir à table, chacun raconte son plus beau souvenir de l’année. Petit indice en photos…' },
+            { e: '🎁✨', g: 'mot', p: ['platane', 'danse', 'monaco', 'garage', 'selfie-musee', 'terrasse', 'gala', 'pique-nique', 'salle-reunion', 'randonnee',
+                'equipe', 'eclipse', 'port', 'tortues', 'fenetre', 'essere', 'patisseries', 'selfie-automne', 'londres', 'italia'],
+              t: 'Joyeux Noël ! Le plus beau des cadeaux, c’est d’être tous ensemble. Notre année en 20 photos · Buon Natale · Merry Christmas !' }
         ];
         var GENRES = {
             mot: 'Un mot doux', defi: 'Le défi du jour', savoir: 'Le savais-tu ?', blague: 'La blague du jour',
@@ -305,7 +312,17 @@
             'terrasse': 'Pause au soleil sur la terrasse',
             'platane': 'Les branches d’un platane taillé sous un ciel bleu d’hiver',
             'danse': 'Le duo de danse, tout sourire, le jour de la compétition',
-            'gala': 'En paillettes, le soir du gala'
+            'gala': 'En paillettes, le soir du gala',
+            'italia': 'Le panneau ITALIA à la frontière',
+            'essere': 'Le verbe essere écrit sur la vitre',
+            'eclipse': 'Un soleil en croissant au coucher, derrière un poteau',
+            'randonnee': 'Selfie de randonnée dans un village en pierre',
+            'patisseries': 'Brioches et cake maison tout juste sortis du four',
+            'port': 'Pause au bord d’un port rempli de bateaux',
+            'tortues': 'Deux bébés tortues dans la paille',
+            'equipe': 'Toute l’équipe, bras levés',
+            'salle-reunion': 'Une grande salle de réunion',
+            'fenetre': 'Des cadres sur le rebord d’une fenêtre'
         };
         // Ordre mélangé des cases, comme sur un vrai calendrier
         var ORDRE = [7, 15, 1, 22, 10, 4, 18, 12, 24, 3, 20, 9, 14, 6, 17, 2, 11, 23, 5, 13, 19, 8, 16, 21];
@@ -409,7 +426,7 @@
             surprise.innerHTML = '';
             surprise.classList.toggle('avec-photo', !!s.p);
             if (s.p) {
-                var cadre = ajouter('div', 'photos ' + (s.p.length > 2 ? 'mosaique' : s.p.length === 2 ? 'duo' : 'solo'), '');
+                var cadre = ajouter('div', 'photos ' + (['', 'solo', 'duo', 'trio'][s.p.length] || 'mosaique'), '');
                 s.p.forEach(function (nom) {
                     var lien = document.createElement('a');
                     lien.href = 'photos/' + nom + '.jpg';
