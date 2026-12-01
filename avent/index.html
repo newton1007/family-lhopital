@@ -176,6 +176,7 @@
             background: var(--sapin); color: #fff; border: 2px solid var(--noir);
             border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer;
         }
+        .surprise .voir:disabled { background: var(--muted); cursor: default; font-variant-numeric: tabular-nums; }
         @media (prefers-color-scheme: dark) { .surprise .genre { color: var(--letter); } }
 
 
@@ -339,6 +340,11 @@
         try { grattees = JSON.parse(localStorage.getItem(cle)) || {}; } catch (e) { grattees = {}; }
         function sauver() { try { localStorage.setItem(cle, JSON.stringify(grattees)); } catch (e) { /* stockage indisponible : tant pis */ } }
 
+        var REFLEXION = 30; // secondes de réflexion avant de pouvoir voir la réponse
+        var minuteurReponse;
+        var vues = {};
+        try { vues = JSON.parse(localStorage.getItem(cle + '-reponses')) || {}; } catch (e) { vues = {}; }
+
         // ---------- Grille ----------
         var grille = document.getElementById('calendrier');
         var portes = {};
@@ -442,7 +448,11 @@
             if (s.r) {
                 var voir = ajouter('button', 'voir', 'La réponse');
                 voir.type = 'button';
+                // Réponse jamais vue : bouton bloqué le temps de réfléchir (le compte à rebours démarre une fois la case découverte)
+                if (!vues[j]) { voir.disabled = true; voir.textContent = 'Réfléchis bien… ' + REFLEXION + ' s'; }
                 voir.addEventListener('click', function () {
+                    vues[j] = true;
+                    try { localStorage.setItem(cle + '-reponses', JSON.stringify(vues)); } catch (e) { /* tant pis */ }
                     var rep = document.createElement('p');
                     rep.className = 'reponse';
                     rep.textContent = s.r;
@@ -458,6 +468,22 @@
             consigne.hidden = decouverte;
             boutonTout.hidden = decouverte;
             if (!decouverte) peindre(j);
+            else reflechir();
+        }
+
+        // Compte à rebours avant de pouvoir afficher la réponse
+        function reflechir() {
+            clearInterval(minuteurReponse);
+            var voir = surprise.querySelector('.voir');
+            if (!voir || !voir.disabled) return;
+            var reste = REFLEXION;
+            minuteurReponse = setInterval(function () {
+                reste--;
+                if (reste > 0) { voir.textContent = 'Réfléchis bien… ' + reste + ' s'; return; }
+                clearInterval(minuteurReponse);
+                voir.disabled = false;
+                voir.textContent = 'La réponse';
+            }, 1000);
         }
 
         function ajouter(balise, classe, texte) {
@@ -570,6 +596,7 @@
             dessinerPorte(jourOuvert);
             compter();
             surprise.focus(); // le lecteur d'écran lit la surprise
+            reflechir();
             if (!calme) confettis();
         }
 
@@ -591,7 +618,7 @@
         document.getElementById('fermer').addEventListener('click', function () { modale.close(); });
         // Un clic sur le fond sombre ferme aussi la fenêtre
         modale.addEventListener('click', function (e) { if (e.target === modale) modale.close(); });
-        modale.addEventListener('close', function () { dernier = null; portes[jourOuvert] && portes[jourOuvert].focus(); });
+        modale.addEventListener('close', function () { dernier = null; clearInterval(minuteurReponse); portes[jourOuvert] && portes[jourOuvert].focus(); });
 
         // La police du numéro peut arriver après l'ouverture : on repeint si la case n'est pas entamée
         if (document.fonts && document.fonts.ready) {
