@@ -1,0 +1,532 @@
+---
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier de l'Avent | Famille Lhopital</title>
+    <meta name="description" content="Le calendrier de l'Avent de la famille Lhopital : une case à gratter chaque jour, du 1er au 24 décembre.">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: inherit; }
+
+        .skip { position: absolute; left: -9999px; }
+        .skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--soleil); color: var(--noir); padding: 8px 14px; border-radius: 8px; }
+
+        /* ---------- En-tête ---------- */
+        .hero {
+            position: relative;
+            background: linear-gradient(160deg, var(--noir) 0%, #2b1310 45%, var(--rouge) 100%);
+            color: #fff;
+            padding: 48px 20px 88px;
+            overflow: hidden;
+        }
+        .hero-inner { max-width: 1040px; margin: 0 auto; }
+        .retour { display: inline-block; margin: 0 0 18px; font-size: 0.95rem; text-decoration: none; opacity: 0.85; }
+        .retour:hover { opacity: 1; text-decoration: underline; }
+        .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; }
+        .hero h1 span { color: var(--soleil); }
+        .hero p { margin: 0; max-width: 46ch; font-size: 1.1rem; }
+        .hero .compteur { margin-top: 14px; font-family: var(--mono); font-size: 0.95rem; color: var(--soleil); }
+
+        /* ---------- Calendrier ---------- */
+        main { max-width: 1040px; margin: -48px auto 0; padding: 0 20px 48px; position: relative; }
+        .calendrier {
+            list-style: none; margin: 0; padding: 18px;
+            background: var(--surface);
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: clamp(92px, 14vw, 140px);
+            grid-auto-flow: dense;
+            gap: 12px;
+        }
+        .calendrier li { display: contents; }
+        .large { grid-column: span 2; }
+        .geante { grid-column: span 2; grid-row: span 2; }
+
+        .porte {
+            position: relative;
+            border: 2px solid var(--noir);
+            border-radius: 14px;
+            font: 800 clamp(1.7rem, 4.5vw, 2.6rem) / 1 var(--titre);
+            color: #fff;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.35);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.15s;
+        }
+        .porte:hover { transform: translateY(-3px) rotate(-1deg); }
+        .geante { font-size: clamp(3rem, 9vw, 5.5rem); }
+
+        /* Cinq habillages en alternance : paquets, neige, rayures, étoiles */
+        .c0 { background:
+                linear-gradient(90deg, transparent 44%, var(--soleil) 44% 56%, transparent 56%),
+                linear-gradient(transparent 44%, var(--soleil) 44% 56%, transparent 56%),
+                var(--rouge); }
+        .c1 { background: radial-gradient(circle, rgba(255,255,255,0.35) 2px, transparent 2.5px) 0 0 / 16px 16px, var(--sapin); }
+        .c2 { background: repeating-linear-gradient(135deg, #0e5e78 0 12px, #12728f 12px 24px); }
+        .c3 { background: radial-gradient(circle, var(--soleil) 1.5px, transparent 2px) 0 0 / 22px 22px, var(--noir); }
+        .c4 { background:
+                linear-gradient(90deg, transparent 44%, var(--rouge) 44% 56%, transparent 56%),
+                var(--soleil);
+              color: var(--noir); text-shadow: 0 2px 0 rgba(255,255,255,0.5); }
+
+        .porte.futur { filter: saturate(0.55) brightness(0.9); }
+        .porte.jour { box-shadow: 0 0 0 4px var(--soleil), 0 0 22px 4px rgba(241,196,15,0.7); animation: brille 1.8s ease-in-out infinite alternate; }
+        @keyframes brille { to { box-shadow: 0 0 0 4px var(--soleil), 0 0 8px 1px rgba(241,196,15,0.4); } }
+
+        /* Case déjà grattée : on voit l'image de la surprise */
+        .porte.grattee {
+            background: var(--bg);
+            border-style: dashed;
+            border-color: var(--border);
+            color: var(--muted);
+            text-shadow: none;
+            font-size: 0.95rem;
+        }
+        .porte.grattee .num { position: absolute; top: 6px; left: 10px; }
+        .porte.grattee .emoji { font-size: clamp(2rem, 5vw, 3rem); }
+        .geante.grattee .emoji { font-size: clamp(3.5rem, 9vw, 6rem); }
+
+        .porte.secoue { animation: secoue 0.4s; }
+        @keyframes secoue { 25% { transform: translateX(-6px) rotate(-3deg); } 75% { transform: translateX(6px) rotate(3deg); } }
+
+        .aide { text-align: center; color: var(--muted); margin: 18px 0 0; }
+
+        .bulle {
+            position: fixed; left: 50%; bottom: 24px; z-index: 12;
+            transform: translate(-50%, 20px);
+            background: var(--noir); color: #fff;
+            padding: 10px 18px; border-radius: 999px;
+            opacity: 0; transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none; text-align: center; max-width: calc(100vw - 32px);
+        }
+        .bulle.visible { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ---------- Fenêtre de la case ---------- */
+        dialog {
+            border: 0; padding: 0; background: transparent; color: var(--text);
+            max-width: calc(100vw - 32px); overflow: visible;
+        }
+        dialog::backdrop { background: rgba(10, 10, 10, 0.75); backdrop-filter: blur(3px); }
+        .fenetre { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .fenetre .date { margin: 0; color: #fff; font-family: var(--titre); font-weight: 800; font-size: 1.3rem; text-align: center; }
+
+        .grande-case {
+            position: relative;
+            width: min(86vw, 400px);
+            aspect-ratio: 4 / 5;
+            max-height: 70vh;
+            border-radius: 22px;
+            border: 3px solid var(--noir);
+            background: var(--surface);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+        }
+        .surprise {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+            padding: 24px; text-align: center; overflow-y: auto;
+        }
+        .surprise:focus { outline: none; }
+        .surprise .grand-emoji { font-size: clamp(4rem, 20vw, 6rem); line-height: 1.1; }
+        .surprise .genre { margin: 0; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rouge); }
+        .surprise .texte { margin: 0; font-family: var(--titre); font-weight: 500; font-size: clamp(1.1rem, 4.5vw, 1.35rem); line-height: 1.35; }
+        .surprise .reponse { margin: 0; font-weight: 700; color: var(--sapin); }
+        .surprise .voir {
+            background: var(--sapin); color: #fff; border: 2px solid var(--noir);
+            border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer;
+        }
+        @media (prefers-color-scheme: dark) { .surprise .genre { color: var(--letter); } }
+
+        /* Le bon cadeau prend l'allure d'un billet Air Lhopital */
+        .surprise[data-genre="bon"] { background: #fffdf7; color: var(--noir); }
+        .surprise[data-genre="bon"]::before {
+            content: ""; position: absolute; inset: 12px;
+            border: 2px dashed #c9c1ae; border-radius: 14px; pointer-events: none;
+        }
+        .surprise[data-genre="bon"] .texte { font-family: var(--mono); font-weight: 700; font-size: 1.1rem; }
+
+        .grattage {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            touch-action: none; cursor: grab;
+            transition: opacity 0.7s;
+        }
+        .grattage.parti { opacity: 0; pointer-events: none; }
+
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .actions button {
+            background: var(--surface); color: var(--text);
+            border: 2px solid var(--noir); border-radius: 999px;
+            padding: 9px 18px; font: inherit; font-weight: 700; cursor: pointer;
+        }
+        .actions .fermer { background: var(--rouge); color: #fff; }
+        .consigne { margin: 0; color: #fff; opacity: 0.85; font-size: 0.95rem; text-align: center; }
+
+        .confettis { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .confettis i {
+            position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px;
+            animation: confetti 1.8s ease-in forwards;
+        }
+        @keyframes confetti { to { transform: translateY(560px) rotate(720deg); opacity: 0.2; } }
+
+        footer { text-align: center; padding: 8px 20px 48px; color: var(--muted); }
+        footer p { margin: 0; }
+
+        @media (max-width: 700px) {
+            .calendrier { grid-template-columns: repeat(3, 1fr); padding: 12px; gap: 10px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .porte, .grattage, .bulle { transition: none; }
+            .porte.jour, .porte.secoue { animation: none; }
+            .porte:hover { transform: none; }
+        }
+    </style>
+    {% include theme-head.html racine="../" %}
+</head>
+<body class="famille">
+    <a class="skip" href="#contenu">Aller au calendrier</a>
+
+    <header class="hero">
+        <div class="guirlande" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <a class="retour" href="../">← Retour à l'accueil</a>
+            <h1>Calendrier de l'<span>Avent</span></h1>
+            <p>Une case par jour, du 1<sup>er</sup> au 24 décembre. Clique sur la case du jour et gratte-la pour découvrir ta surprise !</p>
+            <p class="compteur" id="compteur"></p>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <ol class="calendrier" id="calendrier" aria-label="Les 24 cases du calendrier"></ol>
+        <p class="aide">Les cases s'ouvrent jour après jour. Pas de triche : le Père Noël surveille 🎅</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Famille Lhopital · Joyeux Noël !</p>
+    </footer>
+
+    <p class="bulle" id="bulle" role="status" aria-live="polite"></p>
+
+    <dialog id="modale" aria-labelledby="modale-date">
+        <div class="fenetre">
+            <p class="date" id="modale-date"></p>
+            <div class="grande-case">
+                <div class="surprise" id="surprise" tabindex="-1"></div>
+                <canvas class="grattage" id="grattage" aria-hidden="true"></canvas>
+                <div class="confettis" id="confettis" aria-hidden="true"></div>
+            </div>
+            <p class="consigne" id="consigne">Gratte la case avec ton doigt ou ta souris ✨</p>
+            <div class="actions">
+                <button type="button" id="tout-gratter">Tout gratter d'un coup</button>
+                <button type="button" class="fermer" id="fermer">Fermer</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+    (function () {
+        'use strict';
+
+        // Une surprise par jour (index 0 = 1er décembre).
+        // genre : mot, defi, savoir, blague, devinette, bon, langue, image
+        var SURPRISES = [
+            { e: '🎄', g: 'mot', t: 'Bienvenue dans le calendrier ! Chaque jour, une surprise t’attend… et la plus belle de toutes, c’est toi.' },
+            { e: '🤗', g: 'defi', t: 'Fais un câlin surprise à quelqu’un de la maison avant le dîner.' },
+            { e: '✉️', g: 'savoir', t: 'Le Père Noël a une vraie adresse au Canada. Son code postal : H0H 0H0. Et il répond aux lettres !' },
+            { e: '🐱', g: 'blague', t: 'Comment appelle-t-on un chat tombé dans un pot de peinture le jour de Noël ?', r: 'Un chat-peint de Noël !' },
+            { e: '🎬', g: 'bon', t: 'AIR LHOPITAL · Bon pour une soirée film de Noël, avec chocolat chaud. Valable quand tu veux.' },
+            { e: '🍬', g: 'savoir', t: 'Aujourd’hui, c’est la Saint-Nicolas ! Dans l’Est de la France, il apporte des friandises aux enfants sages.' },
+            { e: '🇮🇹', g: 'langue', t: '« Ti voglio bene » : en italien, ça veut dire « je t’aime fort ». À dire à toute la famille aujourd’hui !' },
+            { e: '🌲', g: 'devinette', t: 'J’ai des aiguilles, mais je ne couds jamais. Qui suis-je ?', r: 'Le sapin !' },
+            { e: '🔥', g: 'mot', t: 'Ton sourire réchauffe la maison mieux qu’un feu de cheminée.' },
+            { e: '✏️', g: 'defi', t: 'Dessine une carte de Noël pour quelqu’un qui habite loin… et envoie-la pour de vrai.' },
+            { e: '🦘🏖️🎅', g: 'image', t: 'Pendant ce temps, en Australie, le Père Noël se fait bronzer avec les kangourous.' },
+            { e: '🍮', g: 'savoir', t: 'En Provence, on sert 13 desserts à Noël, pour Jésus et ses 12 apôtres. Tu sais en citer combien ?' },
+            { e: '⛄', g: 'blague', t: 'Que dit un bonhomme de neige à un autre bonhomme de neige ?', r: '« Tu ne trouves pas que ça sent la carotte ? »' },
+            { e: '🍝', g: 'bon', t: 'AIR LHOPITAL · Bon pour choisir le menu d’un dîner. Même s’il n’y a que des desserts.' },
+            { e: '🇬🇧', g: 'langue', t: '« Mistletoe », en anglais, c’est le gui. La tradition dit qu’on s’embrasse dessous !' },
+            { e: '🏉', g: 'mot', t: 'Même un essai du RCT dans les dernières secondes ne nous rend pas aussi fiers que toi.' },
+            { e: '🧹', g: 'defi', t: 'Range ta chambre sans qu’on te le demande… et observe la tête des parents.' },
+            { e: '🏄🎅🌊', g: 'image', t: 'À Sydney, c’est l’été en décembre : le Père Noël troque son traîneau contre une planche de surf.' },
+            { e: '❄️', g: 'devinette', t: 'Je suis blanc, je tombe sans jamais me faire mal et je fonds au soleil. Qui suis-je ?', r: 'Un flocon de neige !' },
+            { e: '😴', g: 'bon', t: 'AIR LHOPITAL · Bon pour une grasse matinée, validé par les parents.' },
+            { e: '🌙', g: 'savoir', t: 'Aujourd’hui, c’est le jour le plus court de l’année. Dès demain, les journées rallongent !' },
+            { e: '🦌', g: 'blague', t: 'Que fait le Père Noël quand il est très en retard ?', r: 'Il prend ses rennes à son cou !' },
+            { e: '🍽️', g: 'defi', t: 'Ce soir à table, chacun raconte son plus beau souvenir de l’année.' },
+            { e: '🎁✨', g: 'mot', t: 'Joyeux Noël ! Le plus beau des cadeaux, c’est d’être tous ensemble. Buon Natale · Merry Christmas !' }
+        ];
+        var GENRES = {
+            mot: 'Un mot doux', defi: 'Le défi du jour', savoir: 'Le savais-tu ?', blague: 'La blague du jour',
+            devinette: 'Devinette', bon: 'Bon cadeau', langue: 'Le mot du voyageur', image: 'Carte postale'
+        };
+        // Ordre mélangé des cases, comme sur un vrai calendrier
+        var ORDRE = [7, 15, 1, 22, 10, 4, 18, 12, 24, 3, 20, 9, 14, 6, 17, 2, 11, 23, 5, 13, 19, 8, 16, 21];
+        var LARGES = { 1: 'large', 6: 'large', 18: 'large', 24: 'geante' };
+
+        var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var now = new Date();
+        var aujourdhui = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        // En janvier, on regarde encore le calendrier de décembre dernier
+        var annee = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+        var cle = 'avent-' + annee;
+
+        function dateCase(j) { return new Date(annee, 11, j); }
+        function joursAvant(j) { return Math.round((dateCase(j) - aujourdhui) / 86400000); }
+
+        var grattees = {};
+        try { grattees = JSON.parse(localStorage.getItem(cle)) || {}; } catch (e) { grattees = {}; }
+        function sauver() { try { localStorage.setItem(cle, JSON.stringify(grattees)); } catch (e) { /* stockage indisponible : tant pis */ } }
+
+        // ---------- Grille ----------
+        var grille = document.getElementById('calendrier');
+        var portes = {};
+        ORDRE.forEach(function (j, i) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'porte c' + (i % 5) + (LARGES[j] ? ' ' + LARGES[j] : '');
+            b.addEventListener('click', function () { ouvrir(j); });
+            portes[j] = b;
+            dessinerPorte(j);
+            li.appendChild(b);
+            grille.appendChild(li);
+        });
+        compter();
+
+        function dessinerPorte(j) {
+            var b = portes[j];
+            var n = joursAvant(j);
+            b.classList.toggle('futur', n > 0);
+            b.classList.toggle('jour', n === 0 && !grattees[j]);
+            if (grattees[j]) {
+                b.classList.add('grattee');
+                b.innerHTML = '<span class="num">' + j + '</span><span class="emoji" aria-hidden="true">' + SURPRISES[j - 1].e + '</span>';
+                b.setAttribute('aria-label', 'Case ' + j + ', déjà grattée');
+            } else {
+                b.textContent = j;
+                b.setAttribute('aria-label', 'Case ' + j + (n > 0 ? ', pas encore ouverte' : ''));
+            }
+        }
+
+        function compter() {
+            var nb = Object.keys(grattees).length;
+            document.getElementById('compteur').textContent = nb === 0
+                ? '24 cases à gratter'
+                : nb + ' case' + (nb > 1 ? 's' : '') + ' grattée' + (nb > 1 ? 's' : '') + ' sur 24';
+        }
+
+        var bulle = document.getElementById('bulle');
+        var minuterie;
+        function direBulle(txt) {
+            bulle.textContent = txt;
+            bulle.classList.add('visible');
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () { bulle.classList.remove('visible'); }, 2600);
+        }
+
+        // ---------- Fenêtre ----------
+        var modale = document.getElementById('modale');
+        var surprise = document.getElementById('surprise');
+        var toile = document.getElementById('grattage');
+        var ctx = toile.getContext('2d', { willReadFrequently: true });
+        var consigne = document.getElementById('consigne');
+        var boutonTout = document.getElementById('tout-gratter');
+        var jourOuvert = 0;
+        var decouverte = false;
+
+        function ouvrir(j) {
+            var n = joursAvant(j);
+            if (n > 0) {
+                var b = portes[j];
+                b.classList.remove('secoue');
+                void b.offsetWidth; // relance l'animation
+                b.classList.add('secoue');
+                direBulle(n === 1 ? 'Patience, cette case s’ouvre demain !' : 'Encore ' + n + ' dodos avant d’ouvrir la case ' + j + ' !');
+                return;
+            }
+
+            jourOuvert = j;
+            var s = SURPRISES[j - 1];
+            var libelle = dateCase(j).toLocaleDateString('fr-FR', { weekday: 'long' });
+            document.getElementById('modale-date').textContent =
+                libelle.charAt(0).toUpperCase() + libelle.slice(1) + ' ' + (j === 1 ? '1er' : j) + ' décembre';
+
+            surprise.dataset.genre = s.g;
+            surprise.innerHTML = '';
+            ajouter('div', 'grand-emoji', s.e).setAttribute('aria-hidden', 'true');
+            ajouter('p', 'genre', GENRES[s.g]);
+            ajouter('p', 'texte', s.t);
+            if (s.r) {
+                var voir = ajouter('button', 'voir', s.g === 'blague' ? 'La chute' : 'La réponse');
+                voir.type = 'button';
+                voir.addEventListener('click', function () {
+                    var rep = document.createElement('p');
+                    rep.className = 'reponse';
+                    rep.textContent = s.r;
+                    voir.replaceWith(rep);
+                });
+            }
+
+            modale.showModal();
+            decouverte = !!grattees[j];
+            toile.classList.toggle('parti', decouverte);
+            toile.style.transition = decouverte ? 'none' : '';
+            surprise.inert = !decouverte;
+            consigne.hidden = decouverte;
+            boutonTout.hidden = decouverte;
+            if (!decouverte) peindre(j);
+        }
+
+        function ajouter(balise, classe, texte) {
+            var el = document.createElement(balise);
+            el.className = classe;
+            el.textContent = texte;
+            surprise.appendChild(el);
+            return el;
+        }
+
+        // Pellicule dorée à gratter, avec le numéro du jour
+        function peindre(j) {
+            var r = toile.getBoundingClientRect();
+            var dpr = window.devicePixelRatio || 1;
+            toile.width = Math.round(r.width * dpr);
+            toile.height = Math.round(r.height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.globalCompositeOperation = 'source-over';
+            var w = r.width, h = r.height;
+
+            var g = ctx.createLinearGradient(0, 0, w, h);
+            g.addColorStop(0, '#a8790a');
+            g.addColorStop(0.3, '#f2cf5b');
+            g.addColorStop(0.5, '#fff1a8');
+            g.addColorStop(0.7, '#dcae35');
+            g.addColorStop(1, '#8f6507');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+
+            for (var i = 0; i < 260; i++) {
+                ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.6).toFixed(2) + ')';
+                ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+            }
+            ctx.fillStyle = 'rgba(120, 80, 0, 0.18)';
+            ctx.font = '18px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (var y = 20; y < h; y += 44) {
+                for (var x = (y / 44) % 2 ? 44 : 22; x < w; x += 44) ctx.fillText('★', x, y);
+            }
+
+            ctx.font = '800 ' + Math.round(w * 0.48) + 'px "Bricolage Grotesque", "Segoe UI", sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.6)';
+            ctx.fillText(j, w / 2 + 3, h * 0.45 + 3);
+            ctx.fillStyle = '#962d22';
+            ctx.fillText(j, w / 2, h * 0.45);
+
+            ctx.font = '700 ' + Math.round(w * 0.05) + 'px "JetBrains Mono", Consolas, monospace';
+            ctx.fillStyle = '#5c3f02';
+            ctx.fillText('✦ GRATTE-MOI ✦', w / 2, h * 0.82);
+        }
+
+        var dernier = null;
+        var traits = 0;
+        function point(e) {
+            var r = toile.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width };
+        }
+        function gratter(a, b) {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = Math.max(30, b.w * 0.12);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x + 0.1, b.y);
+            ctx.stroke();
+        }
+        toile.addEventListener('pointerdown', function (e) {
+            if (decouverte) return;
+            toile.setPointerCapture(e.pointerId);
+            dernier = point(e);
+            gratter(dernier, dernier);
+        });
+        toile.addEventListener('pointermove', function (e) {
+            if (!dernier || decouverte) return;
+            var p = point(e);
+            gratter(dernier, p);
+            dernier = p;
+            if (++traits % 15 === 0) verifier();
+        });
+        function finTrait() {
+            if (!dernier) return;
+            dernier = null;
+            verifier();
+        }
+        toile.addEventListener('pointerup', finTrait);
+        toile.addEventListener('pointercancel', finTrait);
+
+        // Au-delà de la moitié grattée, on dévoile tout
+        function verifier() {
+            if (decouverte || !toile.width) return;
+            var data = ctx.getImageData(0, 0, toile.width, toile.height).data;
+            var vides = 0, total = 0;
+            for (var i = 3; i < data.length; i += 64) { total++; if (data[i] === 0) vides++; }
+            if (vides / total > 0.5) devoiler();
+        }
+
+        function devoiler() {
+            if (decouverte) return;
+            decouverte = true;
+            toile.style.transition = '';
+            toile.classList.add('parti');
+            surprise.inert = false;
+            consigne.hidden = true;
+            boutonTout.hidden = true;
+            grattees[jourOuvert] = true;
+            sauver();
+            dessinerPorte(jourOuvert);
+            compter();
+            surprise.focus(); // le lecteur d'écran lit la surprise
+            if (!calme) confettis();
+        }
+
+        function confettis() {
+            var zone = document.getElementById('confettis');
+            var couleurs = ['#c0392b', '#f1c40f', '#1e6b45', '#0e5e78', '#ffffff'];
+            for (var i = 0; i < 40; i++) {
+                var c = document.createElement('i');
+                c.style.left = (Math.random() * 100) + '%';
+                c.style.background = couleurs[i % couleurs.length];
+                c.style.animationDelay = (Math.random() * 0.4) + 's';
+                c.style.animationDuration = (1.2 + Math.random() * 1) + 's';
+                zone.appendChild(c);
+            }
+            setTimeout(function () { zone.innerHTML = ''; }, 2600);
+        }
+
+        boutonTout.addEventListener('click', devoiler);
+        document.getElementById('fermer').addEventListener('click', function () { modale.close(); });
+        // Un clic sur le fond sombre ferme aussi la fenêtre
+        modale.addEventListener('click', function (e) { if (e.target === modale) modale.close(); });
+        modale.addEventListener('close', function () { dernier = null; portes[jourOuvert] && portes[jourOuvert].focus(); });
+
+        // La police du numéro peut arriver après l'ouverture : on repeint si la case n'est pas entamée
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+                if (modale.open && !decouverte && traits === 0) peindre(jourOuvert);
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
