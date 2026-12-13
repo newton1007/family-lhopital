@@ -1,0 +1,202 @@
+---
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Seconde | Famille Lhopital</title>
+    <style>
+        :root {
+            --rouge: #c0392b;
+            --noir: #1a1a1a;
+            --soleil: #f1c40f;
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #2d3436;
+            --border: #e2e8f0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header-nav {
+            background: var(--noir);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--noir), var(--rouge));
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .subject-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--rouge);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .subject-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .qcm-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .qcm-list li {
+            margin-bottom: 12px;
+        }
+
+        .qcm-list a {
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--bg);
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .qcm-list a:hover {
+            background: var(--surface);
+            border-color: var(--rouge);
+            color: var(--rouge);
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .qcm-list a span.tag {
+            font-size: 0.7em;
+            background: var(--rouge);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: 10px;
+            line-height: 1.6;
+        }
+
+
+        details.theme { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); overflow: hidden; }
+        details.theme > summary { cursor: pointer; list-style: none; padding: 12px 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        details.theme > summary::-webkit-details-marker { display: none; }
+        details.theme > summary::after { content: '▸'; margin-left: auto; color: var(--rouge); transition: transform 0.2s; }
+        details.theme[open] > summary::after { transform: rotate(90deg); }
+        details.theme > summary:hover { color: var(--rouge); }
+        details.theme > summary:focus-visible { outline: 3px solid var(--soleil); outline-offset: -3px; }
+        details.theme .count { font-size: 0.75em; font-weight: 600; line-height: 1.5; white-space: nowrap; flex-shrink: 0; background: var(--soleil); color: var(--noir); padding: 2px 10px; border-radius: 999px; }
+        details.theme .qcm-list { padding: 0 12px 4px; }
+        details.theme .qcm-list a { background: var(--surface); }
+        .travel { margin: 0; font-size: 0.95rem; opacity: 0.9; }
+
+        .empty-msg {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text);
+            margin-top: 50px;
+        }
+    </style>
+    {% include theme-head.html racine="../" %}
+</head>
+<body class="famille">
+
+    <div class="header-nav">
+        <span>🔴⚫ Famille Lhopital</span>
+        <a href="../index.html">← Accueil Principal</a>
+    </div>
+
+    <header class="hero">
+        <div class="guirlande" aria-hidden="true"></div>
+        <h1>Espace QCM – Seconde</h1>
+        <p>Les quiz de la classe de Seconde, classés par matière et par thème</p>
+        <p class="travel"><a href="../qcm/index.html" style="color:inherit">← Retour à l&#39;espace QCM collège</a></p>
+    </header>
+
+    <div class="container">
+        <div class="subjects-grid">
+
+            <!-- ITALIEN -->
+            <div class="subject-card">
+                <h3>🇮🇹 Italien</h3>
+                <details class="theme" open>
+                    <summary><span lang="it">📜 Letteratura delle origini</span> <span class="count">6 QCM</span></summary>
+                    <ul class="qcm-list">
+                        <li><a href="italien_v1_dante.html" lang="it">Dante Alighieri <span class="tag" lang="fr">Quiz 1</span></a></li>
+                        <li><a href="italien_v2_divina_commedia.html" lang="it">La Divina Commedia <span class="tag" lang="fr">Quiz 2</span></a></li>
+                        <li><a href="italien_v3_dolce_stil_novo.html" lang="it">Il Dolce Stil Novo <span class="tag" lang="fr">Quiz 3</span></a></li>
+                        <li><a href="italien_v4_scuola_siciliana.html" lang="it">La Scuola siciliana <span class="tag" lang="fr">Quiz 4</span></a></li>
+                        <li><a href="italien_v5_jacopo_da_lentini.html" lang="it">Jacopo da Lentini &amp; il sonetto <span class="tag" lang="fr">Quiz 5</span></a></li>
+                        <li><a href="italien_v6_linea_del_tempo.html" lang="it">La linea del tempo <span class="tag" lang="fr">Quiz 6</span></a></li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Famille Lhopital • 🔴⚫
+    </footer>
+
+</body>
+</html>
