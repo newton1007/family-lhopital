@@ -156,6 +156,10 @@
             color: var(--text);
             margin-top: 50px;
         }
+        .ariane { font-size: 0.9rem; color: var(--muted); margin: 0 0 4px; }
+        .ariane a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+        .ariane a:hover { color: var(--rouge); }
+        .ariane [aria-current] { font-weight: 700; color: var(--text); }
     </style>
     {% include theme-head.html racine="../" %}
 </head>
@@ -174,6 +178,7 @@
     </header>
 
     <div class="container">
+        <nav class="ariane" aria-label="Fil d&#39;Ariane"><a href="../index.html">Accueil</a> › <span aria-current="page">QCM Seconde</span></nav>
         <div class="subjects-grid">
 
             <!-- ITALIEN -->
